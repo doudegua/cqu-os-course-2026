@@ -1,0 +1,2 @@
+PASS lab5  1000 Hz, observed 853.74 ticks/s
+PASS lab5c  500 Hz, observed 448.00 ticks/s

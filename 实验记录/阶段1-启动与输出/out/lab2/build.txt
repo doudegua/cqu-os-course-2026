@@ -1,0 +1,41 @@
+cmake -S lab2/src -B out/lab2
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/zct/os-course/03-qemu-labs/out/lab2
+cmake --build out/lab2 --parallel 6 --verbose
+Change Dir: '/home/zct/os-course/03-qemu-labs/out/lab2'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j6
+/usr/bin/cmake -S/home/zct/os-course/03-qemu-labs/lab2/src -B/home/zct/os-course/03-qemu-labs/out/lab2 --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/zct/os-course/03-qemu-labs/out/lab2/CMakeFiles /home/zct/os-course/03-qemu-labs/out/lab2//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/depend
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+cd /home/zct/os-course/03-qemu-labs/out/lab2 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/zct/os-course/03-qemu-labs/lab2/src /home/zct/os-course/03-qemu-labs/lab2/src/bsp /home/zct/os-course/03-qemu-labs/out/lab2 /home/zct/os-course/03-qemu-labs/out/lab2/bsp /home/zct/os-course/03-qemu-labs/out/lab2/bsp/CMakeFiles/bsp.dir/DependInfo.cmake "--color="
+Dependee "/home/zct/os-course/03-qemu-labs/out/lab2/bsp/CMakeFiles/bsp.dir/DependInfo.cmake" is newer than depender "/home/zct/os-course/03-qemu-labs/out/lab2/bsp/CMakeFiles/bsp.dir/depend.internal".
+Dependee "/home/zct/os-course/03-qemu-labs/out/lab2/bsp/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/home/zct/os-course/03-qemu-labs/out/lab2/bsp/CMakeFiles/bsp.dir/depend.internal".
+Scanning dependencies of target bsp
+Dependencies file "bsp/CMakeFiles/bsp.dir/print.c.obj.d" is newer than depends file "/home/zct/os-course/03-qemu-labs/out/lab2/bsp/CMakeFiles/bsp.dir/compiler_depend.internal".
+Dependencies file "bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj.d" is newer than depends file "/home/zct/os-course/03-qemu-labs/out/lab2/bsp/CMakeFiles/bsp.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target bsp
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/build
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+gmake[2]: Nothing to be done for 'bsp/CMakeFiles/bsp.dir/build'.
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+[ 66%] Built target bsp
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/depend
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+cd /home/zct/os-course/03-qemu-labs/out/lab2 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/zct/os-course/03-qemu-labs/lab2/src /home/zct/os-course/03-qemu-labs/lab2/src /home/zct/os-course/03-qemu-labs/out/lab2 /home/zct/os-course/03-qemu-labs/out/lab2 /home/zct/os-course/03-qemu-labs/out/lab2/CMakeFiles/miniEuler.elf.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/miniEuler.elf.dir/main.c.obj.d" is newer than depends file "/home/zct/os-course/03-qemu-labs/out/lab2/CMakeFiles/miniEuler.elf.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target miniEuler.elf
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/build
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+gmake[2]: Nothing to be done for 'CMakeFiles/miniEuler.elf.dir/build'.
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+[100%] Built target miniEuler.elf
+gmake[1]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab2'
+/usr/bin/cmake -E cmake_progress_start /home/zct/os-course/03-qemu-labs/out/lab2/CMakeFiles 0
+

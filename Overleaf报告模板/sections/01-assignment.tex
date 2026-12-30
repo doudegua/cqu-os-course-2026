@@ -1,0 +1,24 @@
+\thispagestyle{empty}
+\begingroup
+\setlength{\parskip}{7bp}
+{\centering\songti\fontsize{16bp}{23bp}\selectfont 任\quad 务\quad 书\par}
+\songti\fontsize{14bp}{20.5bp}\selectfont
+\noindent 一、目的\par
+本大作业以 UniProton 课程代码为基础，在个人电脑上完成 AArch64 交叉编译、程序分析和 QEMU 运行验证。请从启动时的第一条指令出发，逐步说明内核如何响应异常、管理任务、完成地址转换并处理串口输入。
+
+知识层面，理解同步异常与硬件中断的区别，掌握任务状态、优先级调度、信号量和分页机制，能够联系源代码解释运行现象。
+
+技能层面，能够配置 Linux 开发环境，检查 ELF 入口与内存布局，使用 GDB 核对寄存器现场，设计对照实验并分析结果。
+
+实践层面，保留实验条件、原始输出和修改记录，说明结论的适用范围，完成小组分工和交叉验证。
+
+\noindent 二、要求
+\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,topsep=2bp,itemsep=3bp]
+\item 本指导书以 03 完整实验版为主。01 课程原版用于阅读源码，02 移植对照版用于比较平台配置和原有命令解析行为。
+\item 完成 lab1、2、4、5、6、7、8、10 以及 5c、6c、7c、10c 四组对照，保存本组的构建、串口和调试记录。
+\item 结合一次真实故障说明定位与解决过程，选择一项本组改进，在相同条件下比较改动前后的结果。
+\item 按组提交源代码和大作业报告，录制约 5 分钟的讲解视频。报告应有本组截图、数据、分析和至少 5 篇实际查阅的参考文献。
+\item 资料包命名为“操作系统大作业-学号姓名”，需要包含本组所有同学的学号姓名。
+\end{enumerate}
+\par\endgroup
+\clearpage

@@ -1,0 +1,2 @@
+PASS lab6  serial checks
+PASS lab6c  serial checks

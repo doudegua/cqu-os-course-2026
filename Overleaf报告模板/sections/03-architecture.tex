@@ -1,0 +1,31 @@
+\clearpage
+\subsection{主要函数调用关系}
+请从初始化和中断进入两条路径阅读代码。图中上排表示启动和首次调度，下排表示 UART 中断唤醒等待任务的过程。实线表示执行步骤，虚线表示中断进入，双线表示调度和上下文恢复。
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 10mm,
+ box/.style={draw,minimum height=10mm,text width=38mm,align=center,font=\small},
+ execflow/.style={-{Stealth[length=2mm]},semithick}]
+\node[box] (a) {复位入口与栈};
+\node[box,right=of a] (b) {平台和内核初始化};
+\node[box,right=of b] (c) {创建任务并就绪};
+\node[box,below=of a] (d) {PL011 接收字符};
+\node[box,below=of b] (e) {异常向量与分发};
+\node[box,below=of c] (f) {入队并发布信号量};
+\node[box,below=of e] (g) {选择并恢复任务};
+\node[box,below=of f] (h) {Shell 消费字符};
+\draw[execflow] (a)--(b);\draw[execflow] (b)--(c);
+\draw[execflow,dashed] (d)--node[above,font=\scriptsize]{IRQ}(e);
+\draw[execflow] (e)--(f);
+\draw[execflow,double] (f.south west)--(g.north east);
+\draw[execflow,double] (g)--(h);
+\end{tikzpicture}
+\captionof{figure}{启动与串口中断处理的主要步骤}
+\end{center}
+\par\fillin{补充本组的关键函数及调用条件，说明任务阻塞时和收到字符后分别由谁执行。}
+\section{系统设计思路}
+\subsection{任务管理与同步}
+任务创建、进入就绪队列和实际执行是三个不同的观察点。请从初始栈现场、任务优先级和信号量初值出发，分别预测 lab6 和 lab7 的输出顺序。
+\par\fillin{说明任务在什么条件下被移出就绪队列，何时可以重新参与调度。}
+\subsection{中断与地址空间}
+同一段输出代码在不同镜像中可能使用不同的地址转换状态。请对照 lab8 和 lab10 的启动汇编，检查 MMU 初始化调用，并在各自的观察点读取控制寄存器。
+\par\fillin{说明地址布局、设备属性和中断号如何影响驱动访问。}

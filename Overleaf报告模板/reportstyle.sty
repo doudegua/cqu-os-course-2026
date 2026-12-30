@@ -1,0 +1,76 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{reportstyle}[2026/10/18 OS course report template]
+
+\RequirePackage{iftex}
+\ifXeTeX\else
+  \PackageError{reportstyle}{Please compile with XeLaTeX}{Select XeLaTeX in Overleaf settings.}
+\fi
+\RequirePackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[
+  BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,
+  BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\RequirePackage[margin=25mm,footskip=15mm]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx}
+\RequirePackage[table]{xcolor}
+\RequirePackage{booktabs,tabularx,longtable,array}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{listings}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\RequirePackage{xurl}
+\RequirePackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\RequirePackage{bookmark}
+
+
+\newif\ifshowguidance
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2bp}
+\setlength{\emergencystretch}{2em}
+\linespread{1}
+\renewcommand{\normalsize}{\fontsize{12bp}{17.5bp}\selectfont}
+\AtBeginDocument{\normalsize\pagestyle{plain}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\ctexset{
+ chapter={name={},number=\arabic{chapter},format=\centering\sffamily\heiti\bfseries\fontsize{16bp}{22bp}\selectfont,beforeskip=0pt,afterskip=12bp},
+ section={format=\sffamily\heiti\bfseries\fontsize{15bp}{20bp}\selectfont,beforeskip=12bp,afterskip=7bp},
+ subsection={format=\sffamily\heiti\bfseries\fontsize{14bp}{19bp}\selectfont,beforeskip=10bp,afterskip=5bp},
+ contentsname={目\qquad 录},bibname={参考文献}
+}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\intextsep}{8pt}
+\captionsetup{hypcap=false,font=small,labelsep=quad,skip=5pt}
+\makeatletter
+\renewcommand*\l@chapter{\@dottedtocline{0}{0em}{1.7em}}
+\renewcommand*\l@section{\@dottedtocline{1}{1.7em}{2.8em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.5em}{3.7em}}
+\makeatother
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\fillin}[1]{\textcolor{black!67}{〔#1〕}}
+\newcommand{\guide}[1]{\ifshowguidance\par\smallskip\noindent{\kaishu\fontsize{11bp}{16bp}\selectfont\textcolor{black!78}{填写提示\quad #1}\par}\fi}
+\newcommand{\shot}[3]{%
+ \par\medskip\noindent\begin{minipage}{\linewidth}\centering
+ \IfFileExists{images/S#1.png}{%
+ \includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{images/S#1.png}}{%
+ \fcolorbox{black!50}{white}{\parbox[c][37mm][c]{.88\linewidth}{\centering
+ {\small\ttfamily images/S#1.png}\par\medskip
+ {\kaishu\small #3\par}}}}%
+ \captionof{figure}{#2}\label{fig:S#1}\end{minipage}\par\medskip}
+\newenvironment{records}[3]{%
+ \par\smallskip\noindent\begin{minipage}{\linewidth}\small
+ \begin{tabular}{@{}P{.25\linewidth}P{.30\linewidth}P{\dimexpr.45\linewidth-4\tabcolsep\relax}@{}}
+ \toprule #1 & #2 & #3\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\smallskip}
+\newcommand{\blankrow}[1]{#1 & \fillin{填写} & \fillin{填写}\\}
+\lstset{basicstyle=\ttfamily\small,frame=single,rulecolor=\color{black!40},breaklines=true,
+columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=7pt,belowskip=7pt}

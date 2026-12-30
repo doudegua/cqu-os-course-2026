@@ -1,0 +1,230 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x40200000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          262608 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         24
+  Section header string table index: 23
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .start_bspinit    PROGBITS        0000000040200000 010000 000108 00  AX  0   0  8
+  [ 2] .start_text       PROGBITS        0000000040200108 010108 000138 00  AX  0   0  8
+  [ 3] .text             PROGBITS        0000000040202000 012000 002c60 00  AX  0   0 8192
+  [ 4] .rodata           PROGBITS        0000000040204c60 014c60 0002f0 00   A  0   0  4
+  [ 5] .eh_frame         PROGBITS        0000000040204f50 014f50 000568 00   A  0   0  8
+  [ 6] .heap             NOBITS          00000000402054b8 0154b8 010000 00  WA  0   0  1
+  [ 7] .stack            NOBITS          00000000402154b8 0154b8 010000 00  WA  0   0  1
+  [ 8] .percpu.data      PROGBITS        00000000402254b8 0354b8 000004 00  WA  0   0  1
+  [ 9] .data             PROGBITS        00000000402254bc 0354bc 000014 00  WA  0   0  1
+  [10] .os.data          PROGBITS        00000000402254d0 0354d0 000008 00  WA  0   0  8
+  [11] .bss              NOBITS          00000000402254d8 0354d8 000028 00  WA  0   0  8
+  [12] .debug_info       PROGBITS        0000000000000000 0354d8 0030ee 00      0   0  1
+  [13] .debug_abbrev     PROGBITS        0000000000000000 0385c6 001432 00      0   0  1
+  [14] .debug_loclists   PROGBITS        0000000000000000 0399f8 002273 00      0   0  1
+  [15] .debug_aranges    PROGBITS        0000000000000000 03bc70 0003b0 00      0   0 16
+  [16] .debug_rnglists   PROGBITS        0000000000000000 03c020 0002ff 00      0   0  1
+  [17] .debug_line       PROGBITS        0000000000000000 03c31f 0019ff 00      0   0  1
+  [18] .debug_str        PROGBITS        0000000000000000 03dd1e 000930 01  MS  0   0  1
+  [19] .debug_line_str   PROGBITS        0000000000000000 03e64e 0004f0 01  MS  0   0  1
+  [20] .comment          PROGBITS        0000000000000000 03eb3e 00002d 01  MS  0   0  1
+  [21] .symtab           SYMTAB          0000000000000000 03eb70 000f78 18     22  82  8
+  [22] .strtab           STRTAB          0000000000000000 03fae8 0005f7 00      0   0  1
+  [23] .shstrtab         STRTAB          0000000000000000 0400df 0000ef 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x010000 0x0000000040200000 0x0000000040200000 0x0254d8 0x025500 RWE 0x10000
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .start_bspinit .start_text .text .rodata .eh_frame .heap .stack .percpu.data .data .os.data .bss 
+   01     
+
+Symbol table '.symtab' contains 165 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000040200000     0 SECTION LOCAL  DEFAULT    1 .start_bspinit
+     2: 0000000040200108     0 SECTION LOCAL  DEFAULT    2 .start_text
+     3: 0000000040202000     0 SECTION LOCAL  DEFAULT    3 .text
+     4: 0000000040204c60     0 SECTION LOCAL  DEFAULT    4 .rodata
+     5: 0000000040204f50     0 SECTION LOCAL  DEFAULT    5 .eh_frame
+     6: 00000000402054b8     0 SECTION LOCAL  DEFAULT    6 .heap
+     7: 00000000402154b8     0 SECTION LOCAL  DEFAULT    7 .stack
+     8: 00000000402254b8     0 SECTION LOCAL  DEFAULT    8 .percpu.data
+     9: 00000000402254bc     0 SECTION LOCAL  DEFAULT    9 .data
+    10: 00000000402254d0     0 SECTION LOCAL  DEFAULT   10 .os.data
+    11: 00000000402254d8     0 SECTION LOCAL  DEFAULT   11 .bss
+    12: 0000000000000000     0 SECTION LOCAL  DEFAULT   12 .debug_info
+    13: 0000000000000000     0 SECTION LOCAL  DEFAULT   13 .debug_abbrev
+    14: 0000000000000000     0 SECTION LOCAL  DEFAULT   14 .debug_loclists
+    15: 0000000000000000     0 SECTION LOCAL  DEFAULT   15 .debug_aranges
+    16: 0000000000000000     0 SECTION LOCAL  DEFAULT   16 .debug_rnglists
+    17: 0000000000000000     0 SECTION LOCAL  DEFAULT   17 .debug_line
+    18: 0000000000000000     0 SECTION LOCAL  DEFAULT   18 .debug_str
+    19: 0000000000000000     0 SECTION LOCAL  DEFAULT   19 .debug_line_str
+    20: 0000000000000000     0 SECTION LOCAL  DEFAULT   20 .comment
+    21: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.S.obj
+    22: 0000000040200000     0 NOTYPE  LOCAL  DEFAULT    1 $x
+    23: 0000000040200090     0 NOTYPE  LOCAL  DEFAULT    1 Start
+    24: 0000000040200010     0 NOTYPE  LOCAL  DEFAULT    1 OsEl2Entry
+    25: 0000000040200064     0 NOTYPE  LOCAL  DEFAULT    1 OsEl2SwitchToEl1
+    26: 00000000402000c8     0 NOTYPE  LOCAL  DEFAULT    1 Enable_FPU
+    27: 00000000402000dc     0 NOTYPE  LOCAL  DEFAULT    1 OsEnterReset
+    28: 00000000402000e0     0 NOTYPE  LOCAL  DEFAULT    1 $d
+    29: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS main.c
+    30: 0000000040200108     0 NOTYPE  LOCAL  DEFAULT    2 $x
+    31: 0000000040204f64     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    32: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS prt_reset_vector.S.obj
+    33: 00000000000001c0     0 NOTYPE  LOCAL  DEFAULT  ABS DAIF_MASK
+    34: 0000000040200220     0 NOTYPE  LOCAL  DEFAULT    2 OsVectTblInit
+    35: 0000000040200220     0 NOTYPE  LOCAL  DEFAULT    2 $x
+    36: 0000000040200234     0 NOTYPE  LOCAL  DEFAULT    2 EXITLOOP
+    37: 0000000040200238     0 NOTYPE  LOCAL  DEFAULT    2 $d
+    38: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS print.c
+    39: 0000000040202000     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    40: 0000000040204f90     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    41: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS vsnprintf_s.c
+    42: 0000000040202128     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    43: 0000000040202128   592 FUNC    LOCAL  DEFAULT    3 print_number
+    44: 0000000040204c60     0 NOTYPE  LOCAL  DEFAULT    4 $d
+    45: 0000000040204c8e    17 OBJECT  LOCAL  DEFAULT    4 large_digits.1
+    46: 0000000040204c9f    17 OBJECT  LOCAL  DEFAULT    4 small_digits.0
+    47: 0000000040205028     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    48: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS prt_vector.S.obj
+    49: 0000000040202ec0     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    50: 0000000040204000     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    51: 0000000040204000     0 FUNC    LOCAL  DEFAULT    3 VBAR
+    52: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS prt_exc.c
+    53: 0000000040202a68     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    54: 00000000402047c8     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    55: 00000000402050a0     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    56: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS hwi_init.c
+    57: 0000000040202b0c     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    58: 0000000040205168     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    59: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS timer.c
+    60: 0000000040202e88     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    61: 00000000402254d8     0 NOTYPE  LOCAL  DEFAULT   11 $d
+    62: 00000000402052e0     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    63: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS prt_tick.c
+    64: 0000000040204828     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    65: 000000004020487c     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    66: 00000000402254e0     0 NOTYPE  LOCAL  DEFAULT   11 $d
+    67: 00000000402052f8     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    68: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS prt_gic_init.c
+    69: 0000000040204888     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    70: 00000000402254e8     0 NOTYPE  LOCAL  DEFAULT   11 $d
+    71: 00000000402254d0     0 NOTYPE  LOCAL  DEFAULT   10 $d
+    72: 0000000040205330     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    73: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS prt_gicd_init.c
+    74: 0000000040204a20     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    75: 0000000040204a8c     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    76: 00000000402053c8     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    77: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS prt_gicr_init.c
+    78: 0000000040204af4     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    79: 0000000040204bac     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    80: 0000000040204c0c     0 NOTYPE  LOCAL  DEFAULT    3 $x
+    81: 0000000040205440     0 NOTYPE  LOCAL  DEFAULT    5 $d
+    82: 0000000040202bc0    92 FUNC    GLOBAL DEFAULT    3 OsSiccEnableSre
+    83: 0000000040202c2c    16 FUNC    GLOBAL DEFAULT    3 OsSiccEnableGroup1
+    84: 00000000402254b8     0 NOTYPE  GLOBAL DEFAULT    7 __os_sys_sp_end
+    85: 00000000402254e0     8 OBJECT  GLOBAL DEFAULT   11 g_uniTicks
+    86: 0000000040202cc8   200 FUNC    GLOBAL DEFAULT    3 OsSicSetGroup
+    87: 00000000402254f8     8 OBJECT  GLOBAL DEFAULT   11 g_gicrStride
+    88: 00000000402254d8     8 OBJECT  GLOBAL DEFAULT   11 g_timerFrequency
+    89: 0000000040202b0c    56 FUNC    GLOBAL DEFAULT    3 OsSicrInit
+    90: 0000000040202c78    80 FUNC    GLOBAL DEFAULT    3 OsSicdSetIntGroup
+    91: 0000000040204ac4    48 FUNC    GLOBAL DEFAULT    3 OsGicdGetPriority
+    92: 0000000040202c1c    16 FUNC    GLOBAL DEFAULT    3 OsSiccCfgIntPreempt
+    93: 0000000040200000     0 NOTYPE  GLOBAL DEFAULT    1 __text_start
+    94: 0000000040204804    16 FUNC    GLOBAL DEFAULT    3 PRT_HwiLock
+    95: 0000000040202e0c    56 FUNC    GLOBAL DEFAULT    3 OsSicInitGlobal
+    96: 0000000040202e88    52 FUNC    GLOBAL DEFAULT    3 CoreTimerInit
+    97: 0000000040204828    84 FUNC    GLOBAL DEFAULT    3 OsTickDispatcher
+    98: 0000000040204f50     0 NOTYPE  GLOBAL DEFAULT    4 __rodata_end
+    99: 00000000402254e8     8 OBJECT  GLOBAL DEFAULT   11 g_gicdBase
+   100: 0000000040202394    60 FUNC    GLOBAL DEFAULT    3 skip_atoi
+   101: 00000000402254d8     0 NOTYPE  GLOBAL DEFAULT   11 __bss_start__
+   102: 00000000402254b8     0 NOTYPE  GLOBAL DEFAULT    8 __os_per_cpu_start
+   103: 0000000040204c60     0 NOTYPE  GLOBAL DEFAULT    4 data_copy_start
+   104: 0000000040204af4    32 FUNC    GLOBAL DEFAULT    3 OsGicrWaitCfgWork
+   105: 0000000040204a54    28 FUNC    GLOBAL DEFAULT    3 OsGicdEnableInt
+   106: 00000000402048bc    52 FUNC    GLOBAL DEFAULT    3 OsGicEnableInt
+   107: 00000000402254d0     0 NOTYPE  GLOBAL DEFAULT    9 __os_text_end
+   108: 0000000040204000     0 FUNC    GLOBAL DEFAULT    3 OsVectorTable
+   109: 00000000402047f4    16 FUNC    GLOBAL DEFAULT    3 PRT_HwiUnLock
+   110: 00000000402254d8     0 NOTYPE  GLOBAL DEFAULT   10 _llt_bss_end
+   111: 000000004020487c    12 FUNC    GLOBAL DEFAULT    3 PRT_TickGetCount
+   112: 0000000040204b4c    48 FUNC    GLOBAL DEFAULT    3 OsGicrEnableInt
+   113: 0000000040204a8c    56 FUNC    GLOBAL DEFAULT    3 OsGicdSetPriority
+   114: 00000000402254b8     0 NOTYPE  GLOBAL DEFAULT    7 end
+   115: 0000000040202a74    48 FUNC    GLOBAL DEFAULT    3 MyFirstSyscall
+   116: 00000000402049cc    40 FUNC    GLOBAL DEFAULT    3 OsGicGetPriority
+   117: 00000000402049f4    44 FUNC    GLOBAL DEFAULT    3 OsGicConfigRegister
+   118: 0000000040225500     0 NOTYPE  GLOBAL DEFAULT   11 __bss_end__
+   119: 0000000040204888    52 FUNC    GLOBAL DEFAULT    3 OsGicDisableInt
+   120: 0000000040204c60     0 NOTYPE  GLOBAL DEFAULT    4 __rodata_start
+   121: 00000000402048f0   220 FUNC    GLOBAL DEFAULT    3 OsGicSetPriority
+   122: 00000000402254f0     8 OBJECT  GLOBAL DEFAULT   11 g_gicrOffset
+   123: 0000000040202000     8 FUNC    GLOBAL DEFAULT    3 PRT_UartInit
+   124: 00000000402254d0     0 NOTYPE  GLOBAL DEFAULT    9 __data_end
+   125: 0000000040204b7c    48 FUNC    GLOBAL DEFAULT    3 OsGicrDisableInt
+   126: 00000000402254c0     0 NOTYPE  GLOBAL DEFAULT    9 __os_text_start
+   127: 0000000040202aa4   104 FUNC    GLOBAL DEFAULT    3 OsExcHandleFromLowElEntry
+   128: 0000000040204a70    28 FUNC    GLOBAL DEFAULT    3 OsGicdDisableInt
+   129: 0000000040202ec0     0 FUNC    GLOBAL DEFAULT    3 OsExcDispatch
+   130: 0000000040204814    20 FUNC    GLOBAL DEFAULT    3 PRT_HwiRestore
+   131: 0000000040202c3c    16 FUNC    GLOBAL DEFAULT    3 OsSiccCfgPriorityMask
+   132: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT  ABS _stack_size
+   133: 0000000040204c60     0 NOTYPE  GLOBAL DEFAULT    3 __text_end
+   134: 0000000040202dd8    52 FUNC    GLOBAL DEFAULT    3 OsSicdInit
+   135: 0000000040202d90    72 FUNC    GLOBAL DEFAULT    3 OsSicInitLocal
+   136: 0000000040200108   280 FUNC    GLOBAL DEFAULT    2 main
+   137: 0000000040202008    32 FUNC    GLOBAL DEFAULT    3 uart_poll_send
+   138: 0000000040202a68    12 FUNC    GLOBAL DEFAULT    3 OsExcHandleEntry
+   139: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT    1 text_start
+   140: 0000000040202e44    68 FUNC    GLOBAL DEFAULT    3 OsHwiInit
+   141: 00000000402254d8     0 NOTYPE  GLOBAL DEFAULT   10 _llt_bss_start
+   142: 0000000040204a20    16 FUNC    GLOBAL DEFAULT    3 OsGicdWaitCfgWork
+   143: 00000000402023d0  1688 FUNC    GLOBAL DEFAULT    3 vsnprintf_s
+   144: 0000000040202058   124 FUNC    GLOBAL DEFAULT    3 TryPrintf
+   145: 0000000040202028    48 FUNC    GLOBAL DEFAULT    3 TryPutc
+   146: 0000000040200000     0 FUNC    GLOBAL DEFAULT    1 OsElxState
+   147: 0000000040204bac    96 FUNC    GLOBAL DEFAULT    3 OsGicrSetPriority
+   148: 00000000402047c8    44 FUNC    GLOBAL DEFAULT    3 OsHwiDispatch
+   149: 0000000040202b44   124 FUNC    GLOBAL DEFAULT    3 OsSicrSetIntGroup
+   150: 00000000402020d4    84 FUNC    GLOBAL DEFAULT    3 PRT_Printf
+   151: 0000000040200220     0 NOTYPE  GLOBAL DEFAULT    2 OsEnterMain
+   152: 0000000040204a30    36 FUNC    GLOBAL DEFAULT    3 OsGicdGetIntState
+   153: 0000000040204c0c    84 FUNC    GLOBAL DEFAULT    3 OsGicrGetPriority
+   154: 0000000040202378    28 FUNC    GLOBAL DEFAULT    3 strlen
+   155: 0000000040204f50     0 NOTYPE  GLOBAL DEFAULT    5 __os_unwind_table_start
+   156: 0000000040204b14    56 FUNC    GLOBAL DEFAULT    3 OsGicrGetIntState
+   157: 0000000040202fc0     0 FUNC    GLOBAL DEFAULT    3 OsHwiDispatcher
+   158: 00000000402054b8     0 NOTYPE  GLOBAL DEFAULT    5 __os_unwind_table_end
+   159: 00000000402254c0     0 NOTYPE  GLOBAL DEFAULT    9 __data_start
+   160: 00000000402254d0     8 OBJECT  GLOBAL DEFAULT   10 g_gicCoreMap
+   161: 0000000040202f40     0 FUNC    GLOBAL DEFAULT    3 OsExcDispatchFromLowEl
+   162: 0000000040202c4c    44 FUNC    GLOBAL DEFAULT    3 OsSiccInit
+   163: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT  ABS _heap_size
+   164: 00000000402254b8     0 NOTYPE  GLOBAL DEFAULT    8 __os_per_cpu_end

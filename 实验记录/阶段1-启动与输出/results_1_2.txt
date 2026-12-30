@@ -1,0 +1,2 @@
+PASS lab1  serial checks
+PASS lab2  serial checks

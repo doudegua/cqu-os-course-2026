@@ -1,0 +1,31 @@
+-- The C compiler identification is unknown
+-- The ASM compiler identification is unknown
+-- Found assembler: /opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc
+CMake Error at CMakeLists.txt:30 (project):
+  The CMAKE_C_COMPILER:
+
+    /opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc
+
+  is not a full path to an existing compiler tool.
+
+  Tell CMake where to find the compiler by setting either the environment
+  variable "CC" or the CMake cache entry CMAKE_C_COMPILER to the full path to
+  the compiler, or to the compiler name if it is in the PATH.
+
+
+CMake Error at CMakeLists.txt:30 (project):
+  The CMAKE_ASM_COMPILER:
+
+    /opt/buildtools/gcc-arm-10.3-2021.07-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc
+
+  is not a full path to an existing compiler tool.
+
+  Tell CMake where to find the compiler by setting either the environment
+  variable "ASM" or the CMake cache entry CMAKE_ASM_COMPILER to the full path
+  to the compiler, or to the compiler name if it is in the PATH.
+
+
+-- Warning: Did not find file Compiler/-ASM
+-- Configuring incomplete, errors occurred!
+See also "01-kp-source/out/test/CMakeFiles/CMakeOutput.log".
+See also "01-kp-source/out/test/CMakeFiles/CMakeError.log".

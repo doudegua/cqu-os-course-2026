@@ -1,0 +1,7 @@
+# 构建产物
+03-qemu-labs/out/
+01-kp-source/*/build/
+02-qemu-port/*/build/
+02-qemu-port/out/
+*.o
+*.obj

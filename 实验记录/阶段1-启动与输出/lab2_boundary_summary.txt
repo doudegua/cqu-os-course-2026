@@ -1,0 +1,8 @@
+input_len=0  output_A=0  end_label=0  rc=0
+input_len=1  output_A=1  end_label=1  rc=0
+input_len=509  output_A=509  end_label=509  rc=0
+input_len=510  output_A=510  end_label=510  rc=0
+input_len=511  output_A=511  end_label=511  rc=0
+input_len=512  output_A=511  end_label=512  rc=0
+input_len=513  output_A=511  end_label=513  rc=0
+formats2: Z 2A 10 101 %

@@ -1,0 +1,732 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMU_SRAM         0x0000000040200000 0x0000000000800000 xrw
+MMU_MEM          0x0000000040a00000 0x0000000000800000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD CMakeFiles/miniEuler.elf.dir/main.c.obj
+LOAD CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+LOAD kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+LOAD kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+LOAD kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+LOAD kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+LOAD kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/start.S.obj
+LOAD bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+LOAD bsp/CMakeFiles/bsp.dir/print.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+LOAD bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/timer.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/mmu.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+LOAD kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+LOAD kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+LOAD kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+LOAD kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+LOAD kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+                0x0000000000010000                _stack_size = 0x10000
+                0x0000000000010000                _heap_size = 0x10000
+                0x0000000000000000                text_start = .
+
+.start_bspinit  0x0000000040200000      0x110
+                0x0000000040200000                __text_start = .
+ *(.text.bspinit)
+ .text.bspinit  0x0000000040200000      0x110 bsp/CMakeFiles/bsp.dir/start.S.obj
+                0x0000000040200000                OsElxState
+
+.start_text     0x0000000040200110      0x228
+ *(.text.startup)
+ .text.startup  0x0000000040200110      0x208 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                0x0000000040200110                main
+ .text.startup  0x0000000040200318       0x20 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+                0x0000000040200318                OsEnterMain
+
+.text           0x0000000040202000     0x5110
+ *(.text)
+ .text          0x0000000040202000       0xbc CMakeFiles/miniEuler.elf.dir/main.c.obj
+                0x0000000040202000                Test1TaskEntry
+                0x000000004020205c                Test2TaskEntry
+ .text          0x00000000402020bc       0x1c CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+                0x00000000402020bc                memset
+ .text          0x00000000402020d8        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .text          0x00000000402020d8        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .text          0x00000000402020d8        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .text          0x00000000402020d8        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .text          0x00000000402020d8        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .text          0x00000000402020d8        0x0 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .text          0x00000000402020d8        0x0 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .text          0x00000000402020d8      0x128 bsp/CMakeFiles/bsp.dir/print.c.obj
+                0x00000000402020d8                PRT_UartInit
+                0x00000000402020e0                uart_poll_send
+                0x0000000040202100                TryPutc
+                0x0000000040202130                TryPrintf
+                0x00000000402021ac                PRT_Printf
+ .text          0x0000000040202200      0x940 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+                0x0000000040202450                strlen
+                0x000000004020246c                skip_atoi
+                0x00000000402024a8                vsnprintf_s
+ .text          0x0000000040202b40        0x0 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .text          0x0000000040202b40       0x5c bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+                0x0000000040202b40                OsExcHandleEntry
+                0x0000000040202b44                MyFirstSyscall
+                0x0000000040202b74                OsExcHandleFromLowElEntry
+ .text          0x0000000040202b9c      0x37c bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+                0x0000000040202b9c                OsSicrInit
+                0x0000000040202bd4                OsSicrSetIntGroup
+                0x0000000040202c50                OsSiccEnableSre
+                0x0000000040202cac                OsSiccCfgIntPreempt
+                0x0000000040202cbc                OsSiccEnableGroup1
+                0x0000000040202ccc                OsSiccCfgPriorityMask
+                0x0000000040202cdc                OsSiccInit
+                0x0000000040202d08                OsSicdSetIntGroup
+                0x0000000040202d58                OsSicSetGroup
+                0x0000000040202e20                OsSicInitLocal
+                0x0000000040202e68                OsSicdInit
+                0x0000000040202e9c                OsSicInitGlobal
+                0x0000000040202ed4                OsHwiInit
+ .text          0x0000000040202f18       0x34 bsp/CMakeFiles/bsp.dir/timer.c.obj
+                0x0000000040202f18                CoreTimerInit
+ .text          0x0000000040202f4c      0x374 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+                0x0000000040202fd4                mmu_init
+ .text          0x00000000402032c0       0xf4 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+                0x0000000040203390                os_asm_invalidate_dcache_all
+                0x0000000040203398                os_asm_invalidate_icache_all
+                0x00000000402033a4                os_asm_invalidate_tlb_all
+ .text          0x00000000402033b4        0x0 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .text          0x00000000402033b4        0x0 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .text          0x00000000402033b4      0x14c kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                0x00000000402033b4                OsTskContextInit
+ .text          0x0000000040203500        0x0 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .text          0x0000000040203500        0x0 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+ *(.text.*)
+ *(*.text)
+ .rela.text     0x0000000040203500        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .os.text       0x0000000040203500      0x36c kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+                0x0000000040203500                OsSemPendListPut
+                0x00000000402035a8                OsSemPendListGet
+                0x0000000040203614                OsSemPendParaCheck
+                0x0000000040203640                OsSemPendNotNeedSche
+                0x0000000040203668                PRT_SemPend
+                0x000000004020376c                PRT_SemPost
+ .os.init.text  0x000000004020386c      0x1ac kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+                0x000000004020386c                OsSemInit
+                0x0000000040203914                OsSemCreate
+                0x00000000402039f0                PRT_SemCreate
+ .os.init.text  0x0000000040203a18      0x198 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+                0x0000000040203a18                OsGicDisableInt
+                0x0000000040203a4c                OsGicEnableInt
+                0x0000000040203a80                OsGicSetPriority
+                0x0000000040203b5c                OsGicGetPriority
+                0x0000000040203b84                OsGicConfigRegister
+ .os.text       0x0000000040203bb0       0x6c kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+                0x0000000040203bb0                OsGicdWaitCfgWork
+                0x0000000040203bc0                OsGicdGetIntState
+                0x0000000040203be4                OsGicdEnableInt
+                0x0000000040203c00                OsGicdDisableInt
+ .os.init.text  0x0000000040203c1c       0x68 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+                0x0000000040203c1c                OsGicdSetPriority
+                0x0000000040203c54                OsGicdGetPriority
+ .os.text       0x0000000040203c84       0xb8 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+                0x0000000040203c84                OsGicrWaitCfgWork
+                0x0000000040203ca4                OsGicrGetIntState
+                0x0000000040203cdc                OsGicrEnableInt
+                0x0000000040203d0c                OsGicrDisableInt
+ .os.init.text  0x0000000040203d3c       0x60 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+                0x0000000040203d3c                OsGicrSetPriority
+ .os.minor.text
+                0x0000000040203d9c       0x54 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+                0x0000000040203d9c                OsGicrGetPriority
+ .os.init.text  0x0000000040203df0      0x270 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+                0x0000000040203df0                OsExcDispatch
+                0x0000000040203e70                OsExcDispatchFromLowEl
+                0x0000000040203ef0                OsHwiDispatcher
+                0x0000000040203f70                OsTskContextLoad
+                0x0000000040203fe0                OsTaskTrap
+ *fill*         0x0000000040204060     0x1fa0 
+ .os.vector.text
+                0x0000000040206000      0x7c8 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+                0x0000000040206000                OsVectorTable
+ .os.text       0x00000000402067c8       0x60 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+                0x00000000402067c8                OsHwiDispatch
+                0x00000000402067f4                PRT_HwiUnLock
+                0x0000000040206804                PRT_HwiLock
+                0x0000000040206814                PRT_HwiRestore
+ .os.text       0x0000000040206828       0x58 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+                0x0000000040206828                OsTickDispatcher
+ .os.minor.text
+                0x0000000040206880        0xc kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+                0x0000000040206880                PRT_TickGetCount
+ .os.text       0x000000004020688c      0x178 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+                0x000000004020688c                OsTskReadyAdd
+                0x0000000040206900                OsTskReadyDel
+                0x0000000040206974                OsTskScheduleFastPs
+ .os.init.text  0x0000000040206a04       0x40 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+                0x0000000040206a04                OsTaskExit
+ .os.init.text  0x0000000040206a44      0x428 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                0x0000000040206a44                OsTskEntry
+                0x0000000040206a88                OsTskMemAlloc
+                0x0000000040206a9c                OsTaskCreateRsrcInit
+                0x0000000040206b18                OsTskCreateTcbInit
+                0x0000000040206b78                OsTaskCreateOnly
+                0x0000000040206c6c                PRT_TaskCreate
+                0x0000000040206c70                OsTskAMPInit
+                0x0000000040206d74                OsTskInit
+                0x0000000040206d78                OsIdleTskAMPCreate
+                0x0000000040206de4                OsActivate
+ .os.text       0x0000000040206e6c       0x70 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                0x0000000040206e6c                OsTskIdleBgd
+                0x0000000040206e84                OsMemAllocAlign
+ .os.minor.text
+                0x0000000040206edc       0xf4 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                0x0000000040206edc                PRT_TaskResume
+ .os.text       0x0000000040206fd0       0xd8 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+                0x0000000040206fd0                OsTskSchedule
+                0x0000000040207060                OsMainSchedule
+ .os.init.text  0x00000000402070a8       0x68 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+                0x00000000402070a8                OsFirstTimeSwitch
+                0x0000000040207110                . = ALIGN (0x8)
+                0x0000000040207110                __text_end = .
+
+.iplt           0x0000000040207110        0x0
+ .iplt          0x0000000040207110        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                0x0000000040207110                . = ALIGN (0x8)
+                0x0000000040207110                data_copy_start = .
+
+.rodata         0x0000000040207110      0x358
+                0x0000000040207110                . = ALIGN (0x8)
+                0x0000000040207110                __rodata_start = .
+ *(.rodata)
+ .rodata        0x0000000040207110       0x20 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .rodata        0x0000000040207130       0x50 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ *(.rodata.*)
+ .rodata.str1.1
+                0x0000000040207180      0x2e6 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                        0x2d3 (size before relaxing)
+ .rodata.str1.1
+                0x0000000040207466        0x7 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .rodata.str1.1
+                0x0000000040207466        0x6 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .rodata.str1.1
+                0x0000000040207466        0x6 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                0x0000000040207470                . = ALIGN (0x8)
+ *fill*         0x0000000040207466        0x2 
+                0x0000000040207468                __rodata_end = .
+
+.eh_frame       0x0000000040207468      0x9a4
+                0x0000000040207468                . = ALIGN (0x8)
+                0x0000000040207468                __os_unwind_table_start = .
+ *(.eh_frame)
+ .eh_frame      0x0000000040207468       0x98 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .eh_frame      0x0000000040207500       0x18 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+                                         0x28 (size before relaxing)
+ .eh_frame      0x0000000040207518       0xe0 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+                                         0xf0 (size before relaxing)
+ .eh_frame      0x00000000402075f8       0x70 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+                                         0x80 (size before relaxing)
+ .eh_frame      0x0000000040207668       0x98 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+                                         0xb0 (size before relaxing)
+ .eh_frame      0x0000000040207700       0x78 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+                                         0x90 (size before relaxing)
+ .eh_frame      0x0000000040207778       0x78 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+                                         0x90 (size before relaxing)
+ .eh_frame      0x00000000402077f0       0x98 bsp/CMakeFiles/bsp.dir/print.c.obj
+                                         0xb0 (size before relaxing)
+ .eh_frame      0x0000000040207888       0x78 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+                                         0x88 (size before relaxing)
+ .eh_frame      0x0000000040207900       0xb0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+                                         0xc0 (size before relaxing)
+ .eh_frame      0x00000000402079b0      0x178 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+                                        0x188 (size before relaxing)
+ .eh_frame      0x0000000040207b28       0x18 bsp/CMakeFiles/bsp.dir/timer.c.obj
+                                         0x28 (size before relaxing)
+ .eh_frame      0x0000000040207b40       0x60 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+                                         0x70 (size before relaxing)
+ .eh_frame      0x0000000040207ba0       0x38 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+                                         0x48 (size before relaxing)
+ .eh_frame      0x0000000040207bd8       0x60 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+                                         0x78 (size before relaxing)
+ .eh_frame      0x0000000040207c38      0x198 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                                        0x1a8 (size before relaxing)
+ .eh_frame      0x0000000040207dd0       0x3c kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+                                         0x50 (size before relaxing)
+                0x0000000040207e0c                __os_unwind_table_end = .
+
+.rela.dyn       0x0000000040207e10        0x0
+ .rela.iplt     0x0000000040207e10        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .rela.text.bspinit
+                0x0000000040207e10        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+
+.heap           0x0000000040207e0c    0x10004
+                0x0000000040207e10                . = ALIGN (0x8)
+ *fill*         0x0000000040207e0c        0x4 
+                [!provide]                        PROVIDE (__HEAP_INIT = .)
+                0x0000000040217e10                . = (. + _heap_size)
+ *fill*         0x0000000040207e10    0x10000 
+                0x0000000040217e10                . = ALIGN (0x8)
+                [!provide]                        PROVIDE (__HEAP_END = .)
+
+.stack          0x0000000040217e10    0x10000
+                0x0000000040217e10                . = ALIGN (0x8)
+                [!provide]                        PROVIDE (__os_sys_sp_start = .)
+                0x0000000040227e10                . = (. + _stack_size)
+ *fill*         0x0000000040217e10    0x10000 
+                0x0000000040227e10                . = ALIGN (0x8)
+                0x0000000040227e10                PROVIDE (__os_sys_sp_end = .)
+                0x0000000040227e10                end = .
+
+.percpu.data    0x0000000040227e10        0x4
+                0x0000000040227e10                __os_per_cpu_start = .
+ *(.os.percpu.data)
+                0x0000000040227e10                __os_per_cpu_end = .
+                0x0000000040227e10        0x4 LONG 0x1 ALIGNOF (.percpu.data)
+
+.data           0x0000000040227e18       0x88
+                0x0000000040227e18                . = ALIGN (0x8)
+                0x0000000040227e18                __data_start = .
+ *(.data)
+ .data          0x0000000040227e18        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .data          0x0000000040227e18        0x0 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .data          0x0000000040227e18        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .data          0x0000000040227e18        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .data          0x0000000040227e18        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .data          0x0000000040227e18        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .data          0x0000000040227e18        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .data          0x0000000040227e18        0x0 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .data          0x0000000040227e18       0x78 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .data          0x0000000040227e90        0x0 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .data          0x0000000040227e90        0x0 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .data          0x0000000040227e90        0x0 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .data          0x0000000040227e90        0x0 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .data          0x0000000040227e90        0x0 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .data          0x0000000040227e90        0x0 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+ *(.data.*)
+                0x0000000040227e90                . = ALIGN (0x8)
+                0x0000000040227e90                __os_text_start = .
+                0x0000000040227e90        0x8 QUAD 0x40200000 __text_start
+                0x0000000040227e98        0x8 QUAD 0x40207110 __text_end
+                0x0000000040227ea0                __os_text_end = .
+                0x0000000040227ea0                __data_end = .
+
+.igot.plt       0x0000000040227ea0        0x0
+ .igot.plt      0x0000000040227ea0        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+
+.os.data        0x0000000040227ea0       0x24
+ .os.data       0x0000000040227ea0        0x8 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+                0x0000000040227ea0                g_gicCoreMap
+ .os.data       0x0000000040227ea8       0x10 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                0x0000000040227ea8                g_tskCbFreeList
+ .os.data       0x0000000040227eb8        0xc kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+                0x0000000040227eb8                g_runningTask
+                0x0000000040227ec0                g_uniFlag
+
+.llt.bss        0x0000000040227ec4        0x0
+                0x0000000040227ec4                _llt_bss_start = .
+ *__code_measure_stub*.o(.bss)
+ *__code_measure_stub*.o(.bss.*)
+                0x0000000040227ec4                _llt_bss_end = .
+
+.bss            0x0000000040227f00    0x14288
+                0x0000000040227f00                . = ALIGN (0x8)
+                0x0000000040227f00                __bss_start__ = .
+ *(.bss)
+ .bss           0x0000000040227f00        0x2 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .bss           0x0000000040227f02        0x0 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .bss           0x0000000040227f02        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .bss           0x0000000040227f02        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .bss           0x0000000040227f02        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .bss           0x0000000040227f02        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .bss           0x0000000040227f02        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .bss           0x0000000040227f02        0x0 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .bss           0x0000000040227f02        0x0 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .bss           0x0000000040227f02        0x0 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .bss           0x0000000040227f02        0x0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .bss           0x0000000040227f02        0x0 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .bss           0x0000000040227f02        0x0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .bss           0x0000000040227f02        0x0 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ *fill*         0x0000000040227f02        0x6 
+ .bss           0x0000000040227f08        0x8 bsp/CMakeFiles/bsp.dir/timer.c.obj
+                0x0000000040227f08                g_timerFrequency
+ .bss           0x0000000040227f10       0x28 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .bss           0x0000000040227f38        0x0 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .bss           0x0000000040227f38        0x0 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .bss           0x0000000040227f38        0x0 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ *fill*         0x0000000040227f38       0xc8 
+ .bss           0x0000000040228000    0x14100 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+                0x0000000040228000                stackMemUsed
+                0x0000000040228100                stackMem
+ .bss           0x000000004023c100        0x0 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .bss           0x000000004023c100        0x0 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+ *(.bss.*)
+ *(.os.bss .os.bss.*)
+ .os.bss        0x000000004023c100        0x2 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+                0x000000004023c100                g_maxSem
+ *fill*         0x000000004023c102        0x6 
+ .os.bss        0x000000004023c108       0x18 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+                0x000000004023c108                g_allSem
+                0x000000004023c110                g_unusedSemList
+ .os.bss        0x000000004023c120       0x18 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+                0x000000004023c120                g_gicdBase
+                0x000000004023c128                g_gicrOffset
+                0x000000004023c130                g_gicrStride
+ .os.bss        0x000000004023c138        0x8 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+                0x000000004023c138                g_uniTicks
+ .os.bss        0x000000004023c140       0x10 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+                0x000000004023c140                g_runQueue
+ .os.bss        0x000000004023c150       0x34 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+                0x000000004023c150                g_highestTask
+                0x000000004023c158                g_uniTaskLock
+                0x000000004023c15c                g_idleTaskId
+                0x000000004023c160                g_tskBaseId
+                0x000000004023c168                g_tskCbArray
+                0x000000004023c170                g_tskMaxNum
+                0x000000004023c178                g_tskIdleEntry
+                0x000000004023c180                g_threadNum
+ *(COMMON)
+                0x000000004023c188                . = ALIGN (0x8)
+ *fill*         0x000000004023c184        0x4 
+                0x000000004023c188                __bss_end__ = .
+
+.mmu.table.base
+                0x0000000040a00000        0x0
+                0x0000000040a00000                PROVIDE (g_mmu_page_begin = .)
+                0x0000000040a08000                PROVIDE (g_mmu_page_end = (g_mmu_page_begin + 0x8000))
+OUTPUT(miniEuler.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000     0x7055
+ .debug_info    0x0000000000000000      0x814 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_info    0x0000000000000814       0xd5 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .debug_info    0x00000000000008e9      0xb9b kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_info    0x0000000000001484      0x654 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_info    0x0000000000001ad8      0x684 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_info    0x000000000000215c      0x6b0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_info    0x000000000000280c      0x710 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_info    0x0000000000002f1c       0x29 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_info    0x0000000000002f45       0x28 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_info    0x0000000000002f6d      0x351 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_info    0x00000000000032be      0x4e0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_info    0x000000000000379e       0x23 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_info    0x00000000000037c1      0x3e0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_info    0x0000000000003ba1      0x97a bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_info    0x000000000000451b       0xe7 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .debug_info    0x0000000000004602      0xa6c bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_info    0x000000000000506e       0x29 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .debug_info    0x0000000000005097      0x166 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_info    0x00000000000051fd      0x72c kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_info    0x0000000000005929     0x11ec kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_info    0x0000000000006b15      0x388 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .debug_info    0x0000000000006e9d      0x1b8 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+
+.debug_abbrev   0x0000000000000000     0x267d
+ .debug_abbrev  0x0000000000000000      0x1ec CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_abbrev  0x00000000000001ec       0xa1 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .debug_abbrev  0x000000000000028d      0x27b kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_abbrev  0x0000000000000508      0x283 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_abbrev  0x000000000000078b      0x270 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_abbrev  0x00000000000009fb      0x22a kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_abbrev  0x0000000000000c25      0x22e kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_abbrev  0x0000000000000e53       0x14 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_abbrev  0x0000000000000e67       0x14 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_abbrev  0x0000000000000e7b      0x209 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_abbrev  0x0000000000001084      0x266 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_abbrev  0x00000000000012ea       0x12 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_abbrev  0x00000000000012fc      0x221 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_abbrev  0x000000000000151d      0x35f bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_abbrev  0x000000000000187c       0x7c bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .debug_abbrev  0x00000000000018f8      0x2f9 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_abbrev  0x0000000000001bf1       0x14 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .debug_abbrev  0x0000000000001c05       0xf2 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_abbrev  0x0000000000001cf7      0x28e kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_abbrev  0x0000000000001f85      0x4ec kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_abbrev  0x0000000000002471      0x15e kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .debug_abbrev  0x00000000000025cf       0xae kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+
+.debug_loclists
+                0x0000000000000000     0x3bf1
+ .debug_loclists
+                0x0000000000000000      0x142 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_loclists
+                0x0000000000000142       0x67 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .debug_loclists
+                0x00000000000001a9      0x4fb kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_loclists
+                0x00000000000006a4      0x31a kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_loclists
+                0x00000000000009be      0x220 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_loclists
+                0x0000000000000bde      0x40a kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_loclists
+                0x0000000000000fe8      0x3ce kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_loclists
+                0x00000000000013b6       0xb6 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_loclists
+                0x000000000000146c     0x1071 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_loclists
+                0x00000000000024dd      0x12a bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_loclists
+                0x0000000000002607      0x476 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_loclists
+                0x0000000000002a7d       0x40 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .debug_loclists
+                0x0000000000002abd      0x70a bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_loclists
+                0x00000000000031c7       0x44 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_loclists
+                0x000000000000320b      0x296 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_loclists
+                0x00000000000034a1      0x69f kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_loclists
+                0x0000000000003b40       0xb1 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+
+.debug_aranges  0x0000000000000000      0x6f0
+ .debug_aranges
+                0x0000000000000000       0x40 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_aranges
+                0x0000000000000040       0x30 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .debug_aranges
+                0x0000000000000070       0x80 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_aranges
+                0x00000000000000f0       0x50 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_aranges
+                0x0000000000000140       0x70 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_aranges
+                0x00000000000001b0       0x80 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_aranges
+                0x0000000000000230       0x80 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_aranges
+                0x00000000000002b0       0x30 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_aranges
+                0x00000000000002e0       0x30 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_aranges
+                0x0000000000000310       0x30 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_aranges
+                0x0000000000000340       0x30 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_aranges
+                0x0000000000000370       0x40 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_aranges
+                0x00000000000003b0       0x70 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_aranges
+                0x0000000000000420       0x30 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_aranges
+                0x0000000000000450       0x30 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .debug_aranges
+                0x0000000000000480       0x30 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_aranges
+                0x00000000000004b0       0x30 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .debug_aranges
+                0x00000000000004e0       0x40 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_aranges
+                0x0000000000000520       0x60 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_aranges
+                0x0000000000000580      0x100 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_aranges
+                0x0000000000000680       0x50 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .debug_aranges
+                0x00000000000006d0       0x20 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+
+.debug_rnglists
+                0x0000000000000000      0x6ca
+ .debug_rnglists
+                0x0000000000000000       0x5f CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_rnglists
+                0x000000000000005f       0x72 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_rnglists
+                0x00000000000000d1       0x5d kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_rnglists
+                0x000000000000012e       0x50 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_rnglists
+                0x000000000000017e       0x75 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_rnglists
+                0x00000000000001f3       0xb7 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_rnglists
+                0x00000000000002aa       0x1b bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_rnglists
+                0x00000000000002c5       0x13 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_rnglists
+                0x00000000000002d8       0x23 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_rnglists
+                0x00000000000002fb       0x4f bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_rnglists
+                0x000000000000034a       0x64 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_rnglists
+                0x00000000000003ae       0xaf bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_rnglists
+                0x000000000000045d       0x21 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_rnglists
+                0x000000000000047e       0xb3 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_rnglists
+                0x0000000000000531      0x14c kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_rnglists
+                0x000000000000067d       0x4d kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+
+.debug_line     0x0000000000000000     0x34d7
+ .debug_line    0x0000000000000000      0x270 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_line    0x0000000000000270       0x89 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .debug_line    0x00000000000002f9      0x433 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_line    0x000000000000072c      0x27b kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_line    0x00000000000009a7      0x214 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_line    0x0000000000000bbb      0x201 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_line    0x0000000000000dbc      0x2ab kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_line    0x0000000000001067       0x86 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_line    0x00000000000010ed       0x52 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_line    0x000000000000113f      0x15d bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_line    0x000000000000129c      0x82b bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_line    0x0000000000001ac7       0xce bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_line    0x0000000000001b95      0x158 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_line    0x0000000000001ced      0x414 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_line    0x0000000000002101       0x71 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .debug_line    0x0000000000002172      0x4aa bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_line    0x000000000000261c       0x87 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .debug_line    0x00000000000026a3       0xb3 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_line    0x0000000000002756      0x2ce kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_line    0x0000000000002a24      0x8ae kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_line    0x00000000000032d2      0x1b4 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .debug_line    0x0000000000003486       0x51 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+
+.debug_str      0x0000000000000000     0x14b4
+ .debug_str     0x0000000000000000     0x14b4 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                        0x317 (size before relaxing)
+ .debug_str     0x00000000000014b4      0x13e CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .debug_str     0x00000000000014b4      0x5ca kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_str     0x00000000000014b4      0x430 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_str     0x00000000000014b4      0x35d kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_str     0x00000000000014b4      0x2b7 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_str     0x00000000000014b4      0x2e1 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_str     0x00000000000014b4       0x70 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_str     0x00000000000014b4       0x7b bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_str     0x00000000000014b4      0x221 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_str     0x00000000000014b4      0x1f1 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_str     0x00000000000014b4       0x75 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_str     0x00000000000014b4      0x28a bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_str     0x00000000000014b4      0x413 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_str     0x00000000000014b4      0x192 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .debug_str     0x00000000000014b4      0x516 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_str     0x00000000000014b4       0x74 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .debug_str     0x00000000000014b4      0x1de kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_str     0x00000000000014b4      0x3df kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_str     0x00000000000014b4      0x6eb kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_str     0x00000000000014b4      0x30d kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .debug_str     0x00000000000014b4      0x21b kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+
+.debug_line_str
+                0x0000000000000000      0x94a
+ .debug_line_str
+                0x0000000000000000      0x94a CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                        0x16d (size before relaxing)
+ .debug_line_str
+                0x000000000000094a       0xf6 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .debug_line_str
+                0x000000000000094a      0x1f1 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .debug_line_str
+                0x000000000000094a      0x1e1 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .debug_line_str
+                0x000000000000094a      0x1a0 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .debug_line_str
+                0x000000000000094a      0x194 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .debug_line_str
+                0x000000000000094a      0x194 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .debug_line_str
+                0x000000000000094a       0x64 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_line_str
+                0x000000000000094a       0x6f bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_line_str
+                0x000000000000094a      0x161 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_line_str
+                0x000000000000094a      0x126 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_line_str
+                0x000000000000094a       0x69 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_line_str
+                0x000000000000094a      0x17a bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .debug_line_str
+                0x000000000000094a      0x178 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .debug_line_str
+                0x000000000000094a      0x110 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .debug_line_str
+                0x000000000000094a      0x110 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .debug_line_str
+                0x000000000000094a       0x68 bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+ .debug_line_str
+                0x000000000000094a      0x18e kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .debug_line_str
+                0x000000000000094a      0x1e6 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .debug_line_str
+                0x000000000000094a      0x204 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .debug_line_str
+                0x000000000000094a      0x1d6 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .debug_line_str
+                0x000000000000094a      0x17a kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+
+.comment        0x0000000000000000       0x2d
+ .comment       0x0000000000000000       0x2d CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                         0x2e (size before relaxing)
+ .comment       0x000000000000002d       0x2e CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .comment       0x000000000000002d       0x2e kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .comment       0x000000000000002d       0x2e kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .comment       0x000000000000002d       0x2e kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .comment       0x000000000000002d       0x2e kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .comment       0x000000000000002d       0x2e kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/print.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .comment       0x000000000000002d       0x2e kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .comment       0x000000000000002d       0x2e kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .comment       0x000000000000002d       0x2e kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .comment       0x000000000000002d       0x2e kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .comment       0x000000000000002d       0x2e kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 CMakeFiles/miniEuler.elf.dir/home/zct/os-course/03-qemu-labs/tools/memory.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/timer.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/mmu.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj

@@ -1,0 +1,31 @@
+% 题字和校徽分别嵌入，保留原图比例和透明背景。
+\thispagestyle{empty}
+\noindent\begin{tikzpicture}[remember picture,overlay,
+  every node/.style={inner sep=0pt,outer sep=0pt}]
+\coordinate (top) at (current page.north);
+\node[anchor=north] at ([yshift=-25mm]top)
+  {\includegraphics[width=52.8mm]{images/cqu-name.png}};
+\node at ([yshift=-164bp]top)
+  {\songti\fontsize{26bp}{32bp}\selectfont 操作系统课程大作业报告};
+\node at ([yshift=-210bp]top)
+  {\sffamily\heiti\fontsize{18bp}{24bp}\selectfont\ReportTitle};
+\node at ([yshift=-244bp]top)
+  {\sffamily\heiti\fontsize{18bp}{24bp}\selectfont\ReportSubtitle};
+\node[anchor=north] at ([yshift=-273bp]top)
+  {\includegraphics[width=52.8mm]{images/cqu-emblem.png}};
+\begin{scope}[font=\songti\fontsize{15bp}{21bp}\selectfont]
+\node[anchor=west] at ([xshift=-189bp,yshift=-475bp]top) {小组编号：};
+\node[anchor=west] at ([xshift=-96bp,yshift=-475bp]top) {\GroupNumber};
+\node[anchor=west] at ([xshift=-189bp,yshift=-513bp]top) {小组成员：};
+\node[anchor=west,text width=288bp] at ([xshift=-96bp,yshift=-513bp]top) {\GroupMembers};
+\draw[line width=.85bp] ([xshift=-195bp,yshift=-612bp]top) rectangle
+  ([xshift=195bp,yshift=-696bp]top);
+\draw[line width=.85bp] ([xshift=-195bp,yshift=-654bp]top)--([xshift=195bp,yshift=-654bp]top);
+\draw[line width=.85bp] ([xshift=-105bp,yshift=-612bp]top)--([xshift=-105bp,yshift=-696bp]top);
+\node at ([xshift=-150bp,yshift=-633bp]top) {报告成绩};
+\node at ([xshift=-150bp,yshift=-675bp]top) {教师签字};
+\node at ([yshift=-736bp]top) {重庆大学计算机学院};
+\node at ([yshift=-766bp]top) {\ReportDate};
+\end{scope}
+\end{tikzpicture}
+\clearpage

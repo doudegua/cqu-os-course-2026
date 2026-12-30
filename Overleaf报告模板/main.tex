@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,oneside,fontset=fandol]{ctexrep}
+\usepackage{reportstyle}
+\input{config}
+\begin{document}
+\hypersetup{pdftitle={操作系统课程大作业报告},pdfauthor={\GroupMembers},pageanchor=false}
+\pagestyle{empty}
+\input{sections/00-cover}
+\input{sections/01-assignment}
+\begingroup
+\pagestyle{empty}
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\setlength{\parskip}{0pt}
+\sffamily\heiti\fontsize{12bp}{22bp}\selectfont
+\tableofcontents
+\clearpage
+\endgroup
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\pagestyle{plain}
+\input{sections/02-design}
+\input{sections/03-architecture}
+\input{sections/04-implementation}
+\input{sections/05-problems}
+\input{sections/06-summary}
+\input{sections/07-references}
+\end{document}

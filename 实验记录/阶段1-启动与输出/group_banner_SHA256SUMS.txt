@@ -1,0 +1,2 @@
+bb27213610a5b00d5c3afd38d57740f8c001d92d9d397cf4b730b1bf1e177bc2  /home/zct/os-course/03-qemu-labs-ext/build1/miniEuler.elf
+6d64d39f56c4965d79d12547ee3d92b9b485ca5d4229d089029025aa12349918  /home/zct/os-course/03-qemu-labs-ext/build1/miniEuler.bin

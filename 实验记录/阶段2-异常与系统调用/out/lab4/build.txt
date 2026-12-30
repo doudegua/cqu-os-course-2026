@@ -1,0 +1,46 @@
+cmake -S lab4/src -B out/lab4
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/zct/os-course/03-qemu-labs/out/lab4
+cmake --build out/lab4 --parallel 6 --verbose
+Change Dir: '/home/zct/os-course/03-qemu-labs/out/lab4'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j6
+/usr/bin/cmake -S/home/zct/os-course/03-qemu-labs/lab4/src -B/home/zct/os-course/03-qemu-labs/out/lab4 --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/zct/os-course/03-qemu-labs/out/lab4/CMakeFiles /home/zct/os-course/03-qemu-labs/out/lab4//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/depend
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+cd /home/zct/os-course/03-qemu-labs/out/lab4 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/zct/os-course/03-qemu-labs/lab4/src /home/zct/os-course/03-qemu-labs/lab4/src/bsp /home/zct/os-course/03-qemu-labs/out/lab4 /home/zct/os-course/03-qemu-labs/out/lab4/bsp /home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/bsp.dir/DependInfo.cmake "--color="
+Dependee "/home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/bsp.dir/DependInfo.cmake" is newer than depender "/home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/bsp.dir/depend.internal".
+Dependee "/home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/bsp.dir/depend.internal".
+Scanning dependencies of target bsp
+Dependencies file "bsp/CMakeFiles/bsp.dir/print.c.obj.d" is newer than depends file "/home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/bsp.dir/compiler_depend.internal".
+Dependencies file "bsp/CMakeFiles/bsp.dir/prt_exc.c.obj.d" is newer than depends file "/home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/bsp.dir/compiler_depend.internal".
+Dependencies file "bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj.d" is newer than depends file "/home/zct/os-course/03-qemu-labs/out/lab4/bsp/CMakeFiles/bsp.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target bsp
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/build
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+gmake[2]: Nothing to be done for 'bsp/CMakeFiles/bsp.dir/build'.
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+[ 75%] Built target bsp
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/depend
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+cd /home/zct/os-course/03-qemu-labs/out/lab4 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/zct/os-course/03-qemu-labs/lab4/src /home/zct/os-course/03-qemu-labs/lab4/src /home/zct/os-course/03-qemu-labs/out/lab4 /home/zct/os-course/03-qemu-labs/out/lab4 /home/zct/os-course/03-qemu-labs/out/lab4/CMakeFiles/miniEuler.elf.dir/DependInfo.cmake "--color="
+Dependencies file "CMakeFiles/miniEuler.elf.dir/main.c.obj.d" is newer than depends file "/home/zct/os-course/03-qemu-labs/out/lab4/CMakeFiles/miniEuler.elf.dir/compiler_depend.internal".
+Consolidate compiler generated dependencies of target miniEuler.elf
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/build
+gmake[2]: Entering directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+[ 87%] Linking C executable miniEuler.elf
+/usr/bin/cmake -E cmake_link_script CMakeFiles/miniEuler.elf.dir/link.txt --verbose=1
+/usr/bin/aarch64-linux-gnu-gcc -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -nostdlib -static -no-pie -Wl,--build-id=none,-Map,miniEuler.map -T"/home/zct/os-course/03-qemu-labs/lab4/src/aarch64-kp.ld" CMakeFiles/miniEuler.elf.dir/main.c.obj bsp/CMakeFiles/bsp.dir/start.S.obj bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj bsp/CMakeFiles/bsp.dir/print.c.obj bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj bsp/CMakeFiles/bsp.dir/prt_vector.S.obj bsp/CMakeFiles/bsp.dir/prt_exc.c.obj -o miniEuler.elf 
+/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/ld: warning: miniEuler.elf has a LOAD segment with RWX permissions
+/usr/bin/aarch64-linux-gnu-objcopy -O binary /home/zct/os-course/03-qemu-labs/out/lab4/miniEuler.elf /home/zct/os-course/03-qemu-labs/out/lab4/miniEuler.bin
+gmake[2]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+[100%] Built target miniEuler.elf
+gmake[1]: Leaving directory '/home/zct/os-course/03-qemu-labs/out/lab4'
+/usr/bin/cmake -E cmake_progress_start /home/zct/os-course/03-qemu-labs/out/lab4/CMakeFiles 0
+

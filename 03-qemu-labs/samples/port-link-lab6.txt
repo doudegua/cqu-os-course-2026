@@ -1,0 +1,46 @@
+-- The C compiler identification is GNU 11.4.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/aarch64-linux-gnu-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/aarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: b6
+[ 11%] Building C object kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+[ 11%] Building C object kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+[ 27%] Building C object kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+[ 27%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+[ 27%] Building C object kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+[ 38%] Building C object kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+[ 38%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+Scanning dependencies of target bsp
+[ 44%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+[ 44%] Built target sys
+[ 44%] Built target tick
+[ 55%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+[ 55%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+[ 61%] Building C object bsp/CMakeFiles/bsp.dir/print.c.obj
+[ 66%] Built target sched
+[ 66%] Building C object bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+[ 72%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+[ 77%] Building C object bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+[ 83%] Building C object bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+[ 88%] Building C object bsp/CMakeFiles/bsp.dir/timer.c.obj
+[ 88%] Built target task
+[ 88%] Built target hwi
+[ 88%] Built target bsp
+[ 94%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+[100%] Linking C executable miniEuler.elf
+/usr/lib/gcc-cross/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/ld: CMakeFiles/miniEuler.elf.dir/main.c.obj: in function `main':
+lab6/src/main.c:65: undefined reference to `memset'
+lab6/src/main.c:65:(.text.startup+0x8c): relocation truncated to fit: R_AARCH64_CALL26 against undefined symbol `memset'
+/usr/lib/gcc-cross/aarch64-linux-gnu/11/../../../../aarch64-linux-gnu/bin/ld: kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj: in function `OsIdleTskAMPCreate':
+lab6/src/kernel/task/prt_task_init.c:395: undefined reference to `memset'
+lab6/src/kernel/task/prt_task_init.c:395:(.os.init.text+0x360): relocation truncated to fit: R_AARCH64_CALL26 against undefined symbol `memset'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/miniEuler.elf.dir/build.make:130: miniEuler.elf] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:210: CMakeFiles/miniEuler.elf.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2

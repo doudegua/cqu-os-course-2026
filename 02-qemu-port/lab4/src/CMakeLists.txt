@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.12)
+include(../../tools/virt.cmake)
+project(${APP} LANGUAGES C ASM) # 工程名及所用语言
+set(CMAKE_BUILD_TYPE Debug) # 生成 Debug 版本
+
+include_directories( # include 目录
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/bsp
+)
+
+add_subdirectory(bsp) # 包含子文件夹的内容
+
+list(APPEND OBJS $<TARGET_OBJECTS:bsp>)
+add_executable(${APP} main.c ${OBJS}) # 可执行文件
+
+set_property(TARGET ${APP} APPEND PROPERTY LINK_DEPENDS "${LDS}")
+add_custom_command(
+    TARGET ${APP}
+    POST_BUILD
+    COMMAND ${CMAKE_OBJCOPY} -O binary ${ELF_FILE} ${BIN_FILE}
+)

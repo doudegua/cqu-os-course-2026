@@ -1,0 +1,10 @@
+x86_64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+Python 3.10.12
+cmake version 3.22.1
+aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+GNU ld (GNU Binutils for Ubuntu) 2.38
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)
+GNU gdb (Ubuntu 12.1-0ubuntu1~22.04.2) 12.1
+Version: DTC 1.6.1

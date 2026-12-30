@@ -1,0 +1,46 @@
+-- The C compiler identification is GNU 13.3.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/aarch64-linux-gnu-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/aarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (11.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/zct/os-course/02-qemu-port/out/old
+[  8%] Building C object kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+[  8%] Building C object kernel/shell/CMakeFiles/shell.dir/shmsg.c.obj
+[ 12%] Building C object kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+[ 16%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+[ 20%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+[ 20%] Built target tick
+[ 24%] Building C object bsp/CMakeFiles/bsp.dir/print.c.obj
+[ 24%] Built target shell
+[ 32%] Building C object bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+[ 32%] Building C object kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+[ 36%] Building C object kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+[ 40%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+[ 40%] Built target sched
+[ 44%] Building C object bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+[ 48%] Building C object kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+[ 48%] Built target sys
+[ 52%] Building C object bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+[ 56%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+[ 56%] Built target task
+[ 60%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+[ 64%] Building C object bsp/CMakeFiles/bsp.dir/timer.c.obj
+[ 68%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+[ 72%] Building ASM object bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+[ 76%] Building C object bsp/CMakeFiles/bsp.dir/mmu.c.obj
+[ 80%] Building C object bsp/CMakeFiles/bsp.dir/pl011.c.obj
+[ 84%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+[ 88%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+[ 88%] Built target hwi
+[ 88%] Built target sem
+[ 88%] Built target bsp
+[ 96%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+[ 92%] Building C object CMakeFiles/miniEuler.elf.dir/home/zct/os-course/02-qemu-port/tools/memory.c.obj
+[100%] Linking C executable miniEuler.elf
+/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/ld: warning: miniEuler.elf has a LOAD segment with RWX permissions
+[100%] Built target miniEuler.elf

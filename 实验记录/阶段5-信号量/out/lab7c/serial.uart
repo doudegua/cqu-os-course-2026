@@ -1,0 +1,29 @@
+            _       _ _____      _             _             _   _ _   _ _   _           
+  _ __ ___ (_)_ __ (_) ____|   _| | ___ _ __  | |__  _   _  | | | | \ | | | | | ___ _ __ 
+ | '_ ` _ \| | '_ \| |  _|| | | | |/ _ \ '__| | '_ \| | | | | |_| |  \| | | | |/ _ \ '__|
+ | | | | | | | | | | | |__| |_| | |  __/ |    | |_) | |_| | |  _  | |\  | |_| |  __/ |   
+ |_| |_| |_|_|_| |_|_|_____\__,_|_|\___|_|    |_.__/ \__, | |_| |_|_| \_|\___/ \___|_|   
+                                                     |___/                               
+Test1Task
+task2runrun
+probe empty=2000705 finite=2000712 invalid=2000702
+probe reuse OK
+P enter count=1
+P return=0
+task 2 run ...
+task 2 run ...
+task 2 run ...
+task 2 run ...
+task 2 run ...
+exit
+task1run ...
+V enter
+V return=0
+task 1 run ...
+task 1 run ...
+task 1 run ...
+task 1 run ...
+task 1 run ...
+exit
+IDLE
+

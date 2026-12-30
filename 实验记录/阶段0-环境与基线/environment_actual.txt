@@ -1,0 +1,15 @@
+# 本组实际环境（2026-12-30）
+uname: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+distro: Ubuntu 24.04.5 LTS
+cmake: cmake version 3.28.3
+python3: Python 3.12.3
+gcc: aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+binutils: GNU ld (GNU Binutils for Ubuntu) 2.42
+qemu: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+gdb: GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+dtc: Version: DTC 1.7.0
+workdir: /home/zct/os-course
+zip sha256:
+85efe4ac4a9fd52593fabc7419de426f371199344fa68ba21e26ec149c1a9b57  01-kp-source.zip
+0c0e60ce433a9d9590cf9a3a52459527f20e0526028bd33a65b140cdf7747fa9  02-qemu-port.zip
+3a3af42f3d3afa5f7dbcc4fa894bbc84127457fb521f71b0d3ae58eb695d76e9  03-qemu-labs.zip

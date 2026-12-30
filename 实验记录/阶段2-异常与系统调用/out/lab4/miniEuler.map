@@ -1,0 +1,300 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMU_SRAM         0x0000000040200000 0x0000000000800000 xrw
+MMU_MEM          0x0000000040a00000 0x0000000000800000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD CMakeFiles/miniEuler.elf.dir/main.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/start.S.obj
+LOAD bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+LOAD bsp/CMakeFiles/bsp.dir/print.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+LOAD bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+LOAD bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+                0x0000000000010000                _stack_size = 0x10000
+                0x0000000000010000                _heap_size = 0x10000
+                0x0000000000000000                text_start = .
+
+.start_bspinit  0x0000000040200000       0xf8
+                0x0000000040200000                __text_start = .
+ *(.text.bspinit)
+ .text.bspinit  0x0000000040200000       0xf8 bsp/CMakeFiles/bsp.dir/start.S.obj
+                0x0000000040200000                OsElxState
+
+.start_text     0x00000000402000f8       0xb8
+ *(.text.startup)
+ .text.startup  0x00000000402000f8       0x94 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                0x00000000402000f8                main
+ *fill*         0x000000004020018c        0x4 
+ .text.startup  0x0000000040200190       0x20 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+                0x0000000040200190                OsEnterMain
+
+.text           0x0000000040202000     0x27c8
+ *(.text)
+ .text          0x0000000040202000        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .text          0x0000000040202000        0x0 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .text          0x0000000040202000        0x0 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .text          0x0000000040202000      0x128 bsp/CMakeFiles/bsp.dir/print.c.obj
+                0x0000000040202000                PRT_UartInit
+                0x0000000040202008                uart_poll_send
+                0x0000000040202028                TryPutc
+                0x0000000040202058                TryPrintf
+                0x00000000402020d4                PRT_Printf
+ .text          0x0000000040202128      0x940 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+                0x0000000040202378                strlen
+                0x0000000040202394                skip_atoi
+                0x00000000402023d0                vsnprintf_s
+ .text          0x0000000040202a68        0x0 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .text          0x0000000040202a68       0xa0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+                0x0000000040202a68                OsExcHandleEntry
+                0x0000000040202a74                MyFirstSyscall
+                0x0000000040202a84                OsExcHandleFromLowElEntry
+ *(.text.*)
+ *(*.text)
+ *fill*         0x0000000040202b08        0x8 
+ .os.init.text  0x0000000040202b10      0x100 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+                0x0000000040202b10                OsExcDispatch
+                0x0000000040202b90                OsExcDispatchFromLowEl
+ *fill*         0x0000000040202c10     0x13f0 
+ .os.vector.text
+                0x0000000040204000      0x7c8 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+                0x0000000040204000                OsVectorTable
+                0x00000000402047c8                . = ALIGN (0x8)
+                0x00000000402047c8                __text_end = .
+
+.iplt           0x00000000402047c8        0x0
+ .iplt          0x00000000402047c8        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                0x00000000402047c8                . = ALIGN (0x8)
+                0x00000000402047c8                data_copy_start = .
+
+.rodata         0x00000000402047c8      0x320
+                0x00000000402047c8                . = ALIGN (0x8)
+                0x00000000402047c8                __rodata_start = .
+ *(.rodata)
+ .rodata        0x00000000402047c8       0x1d CMakeFiles/miniEuler.elf.dir/main.c.obj
+                0x00000000402047c8                Test_SVC_str
+ *fill*         0x00000000402047e5        0x3 
+ .rodata        0x00000000402047e8       0x50 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ *(.rodata.*)
+ .rodata.str1.1
+                0x0000000040204838      0x2af CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                        0x222 (size before relaxing)
+ .rodata.str1.1
+                0x0000000040204ae7        0x7 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .rodata.str1.1
+                0x0000000040204ae7       0x86 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+                0x0000000040204b70                . = ALIGN (0x8)
+ *fill*         0x0000000040204ae7        0x1 
+                0x0000000040204ae8                __rodata_end = .
+
+.eh_frame       0x0000000040204ae8      0x1a4
+                0x0000000040204ae8                . = ALIGN (0x8)
+                0x0000000040204ae8                __os_unwind_table_start = .
+ *(.eh_frame)
+ .eh_frame      0x0000000040204ae8       0x38 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .eh_frame      0x0000000040204b20       0x98 bsp/CMakeFiles/bsp.dir/print.c.obj
+                                         0xb0 (size before relaxing)
+ .eh_frame      0x0000000040204bb8       0x78 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+                                         0x88 (size before relaxing)
+ .eh_frame      0x0000000040204c30       0x5c bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+                                         0x70 (size before relaxing)
+                0x0000000040204c8c                __os_unwind_table_end = .
+
+.rela.dyn       0x0000000040204c90        0x0
+ .rela.iplt     0x0000000040204c90        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .rela.text.bspinit
+                0x0000000040204c90        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+
+.heap           0x0000000040204c8c    0x10004
+                0x0000000040204c90                . = ALIGN (0x8)
+ *fill*         0x0000000040204c8c        0x4 
+                [!provide]                        PROVIDE (__HEAP_INIT = .)
+                0x0000000040214c90                . = (. + _heap_size)
+ *fill*         0x0000000040204c90    0x10000 
+                0x0000000040214c90                . = ALIGN (0x8)
+                [!provide]                        PROVIDE (__HEAP_END = .)
+
+.stack          0x0000000040214c90    0x10000
+                0x0000000040214c90                . = ALIGN (0x8)
+                [!provide]                        PROVIDE (__os_sys_sp_start = .)
+                0x0000000040224c90                . = (. + _stack_size)
+ *fill*         0x0000000040214c90    0x10000 
+                0x0000000040224c90                . = ALIGN (0x8)
+                0x0000000040224c90                PROVIDE (__os_sys_sp_end = .)
+                0x0000000040224c90                end = .
+
+.percpu.data    0x0000000040224c90        0x4
+                0x0000000040224c90                __os_per_cpu_start = .
+ *(.os.percpu.data)
+                0x0000000040224c90                __os_per_cpu_end = .
+                0x0000000040224c90        0x4 LONG 0x1 ALIGNOF (.percpu.data)
+
+.data           0x0000000040224c94       0x14
+                0x0000000040224c98                . = ALIGN (0x8)
+ *fill*         0x0000000040224c94        0x4 
+                0x0000000040224c98                __data_start = .
+ *(.data)
+ .data          0x0000000040224c98        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .data          0x0000000040224c98        0x0 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .data          0x0000000040224c98        0x0 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .data          0x0000000040224c98        0x0 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .data          0x0000000040224c98        0x0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .data          0x0000000040224c98        0x0 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .data          0x0000000040224c98        0x0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ *(.data.*)
+                0x0000000040224c98                . = ALIGN (0x8)
+                0x0000000040224c98                __os_text_start = .
+                0x0000000040224c98        0x8 QUAD 0x40200000 __text_start
+                0x0000000040224ca0        0x8 QUAD 0x402047c8 __text_end
+                0x0000000040224ca8                __os_text_end = .
+                0x0000000040224ca8                __data_end = .
+
+.igot.plt       0x0000000040224ca8        0x0
+ .igot.plt      0x0000000040224ca8        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+
+.llt.bss        0x0000000040224ca8        0x0
+                0x0000000040224ca8                _llt_bss_start = .
+ *__code_measure_stub*.o(.bss)
+ *__code_measure_stub*.o(.bss.*)
+                0x0000000040224ca8                _llt_bss_end = .
+
+.bss            0x0000000040224ca8        0x0
+                0x0000000040224ca8                . = ALIGN (0x8)
+                0x0000000040224ca8                __bss_start__ = .
+ *(.bss)
+ .bss           0x0000000040224ca8        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .bss           0x0000000040224ca8        0x0 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .bss           0x0000000040224ca8        0x0 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .bss           0x0000000040224ca8        0x0 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .bss           0x0000000040224ca8        0x0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .bss           0x0000000040224ca8        0x0 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .bss           0x0000000040224ca8        0x0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+ *(.bss.*)
+ *(.os.bss .os.bss.*)
+ *(COMMON)
+                0x0000000040224ca8                . = ALIGN (0x8)
+                0x0000000040224ca8                __bss_end__ = .
+
+.mmu.table.base
+                0x0000000040a00000        0x0
+                [!provide]                        PROVIDE (g_mmu_page_begin = .)
+                [!provide]                        PROVIDE (g_mmu_page_end = (g_mmu_page_begin + 0x8000))
+OUTPUT(miniEuler.elf elf64-littleaarch64)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0xd35
+ .debug_info    0x0000000000000000      0x1d0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_info    0x00000000000001d0       0x29 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_info    0x00000000000001f9       0x28 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_info    0x0000000000000221      0x351 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_info    0x0000000000000572      0x4e0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_info    0x0000000000000a52       0x23 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_info    0x0000000000000a75      0x2c0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.debug_abbrev   0x0000000000000000      0x6ff
+ .debug_abbrev  0x0000000000000000       0xe8 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_abbrev  0x00000000000000e8       0x14 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_abbrev  0x00000000000000fc       0x14 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_abbrev  0x0000000000000110      0x209 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_abbrev  0x0000000000000319      0x266 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_abbrev  0x000000000000057f       0x12 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_abbrev  0x0000000000000591      0x16e bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.debug_aranges  0x0000000000000000      0x160
+ .debug_aranges
+                0x0000000000000000       0x30 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_aranges
+                0x0000000000000030       0x30 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_aranges
+                0x0000000000000060       0x30 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_aranges
+                0x0000000000000090       0x30 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_aranges
+                0x00000000000000c0       0x30 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_aranges
+                0x00000000000000f0       0x40 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_aranges
+                0x0000000000000130       0x30 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.debug_rnglists
+                0x0000000000000000       0x7d
+ .debug_rnglists
+                0x0000000000000000       0x18 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_rnglists
+                0x0000000000000018       0x1b bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_rnglists
+                0x0000000000000033       0x13 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_rnglists
+                0x0000000000000046       0x23 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_rnglists
+                0x0000000000000069       0x14 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.debug_line     0x0000000000000000      0xc47
+ .debug_line    0x0000000000000000       0x71 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .debug_line    0x0000000000000071       0x81 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_line    0x00000000000000f2       0x50 bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_line    0x0000000000000142      0x15d bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_line    0x000000000000029f      0x82b bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_line    0x0000000000000aca       0xa0 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_line    0x0000000000000b6a       0xdd bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.debug_str      0x0000000000000000      0x3e9
+ .debug_str     0x0000000000000000      0x3e9 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                        0x194 (size before relaxing)
+ .debug_str     0x00000000000003e9       0x70 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_str     0x00000000000003e9       0x7b bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_str     0x00000000000003e9      0x221 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_str     0x00000000000003e9      0x1f1 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_str     0x00000000000003e9       0x75 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_str     0x00000000000003e9      0x1fb bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.debug_line_str
+                0x0000000000000000      0x253
+ .debug_line_str
+                0x0000000000000000      0x253 CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                         0xfd (size before relaxing)
+ .debug_line_str
+                0x0000000000000253       0x64 bsp/CMakeFiles/bsp.dir/start.S.obj
+ .debug_line_str
+                0x0000000000000253       0x6f bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+ .debug_line_str
+                0x0000000000000253      0x161 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_line_str
+                0x0000000000000253      0x126 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_line_str
+                0x0000000000000253       0x69 bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+ .debug_line_str
+                0x0000000000000253      0x162 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.comment        0x0000000000000000       0x2d
+ .comment       0x0000000000000000       0x2d CMakeFiles/miniEuler.elf.dir/main.c.obj
+                                         0x2e (size before relaxing)
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/print.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .comment       0x000000000000002d       0x2e bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 CMakeFiles/miniEuler.elf.dir/main.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .note.GNU-stack
+                0x0000000000000000        0x0 bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+
+.debug_loclists
+                0x0000000000000000     0x1203
+ .debug_loclists
+                0x0000000000000000       0xb6 bsp/CMakeFiles/bsp.dir/print.c.obj
+ .debug_loclists
+                0x00000000000000b6     0x1071 bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+ .debug_loclists
+                0x0000000000001127       0xdc bsp/CMakeFiles/bsp.dir/prt_exc.c.obj

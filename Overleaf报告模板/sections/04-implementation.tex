@@ -1,0 +1,173 @@
+\chapter{系统实现过程}
+\section{环境配置与裸机启动（lab1）}
+\subsection{实验环境与工程构建}
+本指导书以 03 完整实验版的 Linux 开发环境为例。将程序交叉编译为 AArch64 ELF 后，在 QEMU virt 单核虚拟机中运行。请在表中记录本组实际使用的环境，保留完整构建命令。
+\begin{records}{项目}{本指导书使用的配置}{本组实际配置}
+系统与工具链 & Ubuntu 22.04、GCC 11.4 & \fillin{系统、编译器和版本}\\
+仿真平台 & virt、Cortex-A53、GICv3 & \fillin{机型、内存、版本}\\
+构建与调试 & CMake、GDB 多架构版 & \fillin{版本和构建目录}\\
+\end{records}
+\begin{lstlisting}
+cmake -S lab1/src -B out/manual1
+cmake --build out/manual1 --parallel 4 --verbose
+aarch64-linux-gnu-readelf -h -lW out/manual1/miniEuler.elf
+bash tools/qemu.sh out/manual1/miniEuler.elf
+\end{lstlisting}
+\shot{00}{交叉编译环境与 ELF 文件头}{显示源码包名、编译器版本、目标架构和程序入口。}
+\subsection{链接与装载}
+\guide{对照链接脚本的入口符号、LOAD 段和 RAM 范围。说明本次加载 ELF 的原因，以及 bin、map 文件各自的用途。}
+\par\fillin{列出本组入口、段地址、构建命令和文件校验值。}
+\clearpage
+\subsection{启动汇编与串口输出}
+处理器从链接入口开始执行。请将 \code{OsElxState}、\code{Start}、\code{OsEnterMain} 和 \code{main} 标在同一条执行路径上，指出读取 CurrentEL、清零 BSS、设置栈指针及写入串口的位置。
+\begin{lstlisting}
+python3 tools/check.py 1
+od -An -tx1 out/lab1/serial.uart
+aarch64-linux-gnu-objdump -d out/lab1/miniEuler.elf
+\end{lstlisting}
+\guide{首次全套检查请保留默认标记 OS-L1。修改组号时另存工作副本，按上一页的手工命令重建；若重跑自动检查，需要同步修改脚本的预期字符串。}
+\subsection{运行结果与分析}
+\shot{01}{启动断点与本组串口标记}{对照入口处的第一条指令、main 处的 SP 与实际输出。}
+\begin{records}{观察项}{修改前}{修改后}
+\blankrow{入口地址与栈顶}
+\blankrow{输出末尾字节}
+\blankrow{二进制校验值}
+\end{records}
+\par\fillin{比较两个版本的输出，解释数组长度、字符串终止符和串口发送字节数之间的关系。}
+\guide{请区分 02 的字符串末尾零字节和 03 的回车、换行。结合启动汇编说明 NOLOAD 段如何初始化。}
+
+\clearpage
+\section{简单打印测试（lab2）}
+\subsection{串口驱动与格式化输出}
+调用 \code{PRT_Printf} 时，参数先由格式化函数写入缓冲区，再经 \code{TryPutc} 和 \code{uart_poll_send} 逐字节送到 PL011。请结合源码说明可变参数如何取出、发送端从哪个寄存器判断是否可以继续写入。
+\begin{lstlisting}
+python3 tools/check.py 2
+\end{lstlisting}
+\subsection{缓冲区边界测试}
+实验输入包括带符号整数、无符号整数、十六进制数、字符串和长度为 512 的字符序列。长串前后的标记单独打印，请在原始串口记录中只统计两个标记之间的字节。
+\shot{02}{格式化输出与长字符串统计}{同时显示四种格式、换行字节、标记间的字节数和返回值。}
+\begin{records}{测试输入}{实际输出或长度}{返回值与解释}
+\blankrow{四种短格式}
+\blankrow{512 个 A}
+\blankrow{换行字符}
+\end{records}
+\subsection{结果分析}
+\guide{对照缓冲区容量 0x200 与字符串结束符的位置。观察返回值能否反映实际发送量，解释 LF 与 CR 的发送顺序。}
+\par\fillin{给出统计方法、实际字节和结论。}
+
+\clearpage
+\section{异常处理与系统调用（lab4）}
+\subsection{异常向量与寄存器保存}
+主程序在 EL1 准备返回状态和返回地址，执行 \code{eret} 进入 EL0。请在向量表中定位来自较低异常级的 AArch64 同步异常入口，并核对现场数组中 x8 与 x0 的保存位置。
+\begin{lstlisting}
+python3 tools/check.py 4
+\end{lstlisting}
+\subsection{已实现与未知调用号}
+两次执行的 SVC 立即数相同，调用号分别为 1 和 99。根据 \code{excRegs->esr} 的第 31 至 26 位判定异常类型，用反汇编核对保存的返回地址。
+\shot{04}{SVC 处理现场及两次调用结果}{显示 ESR、ELR、x8、x0 指向的字符串和未知调用响应。}
+\begin{records}{调用号}{ESR、EC 与 ELR}{参数、响应与返回位置}
+\blankrow{1}
+\blankrow{99}
+\end{records}
+\subsection{结果分析}
+\guide{现场按 x30 到 x0 排列。说明数组下标如何计算，以及第二次异常为何能说明第一次异常处理后发生了返回。}
+\par\fillin{结合本组断点解释服务选择方式，说明该演示对用户态栈和进程隔离的限制。}
+
+\clearpage
+\section{时钟中断与 Tick（lab5）}
+\subsection{中断分发与采样方法}
+在 \code{timer.c} 中定位物理定时器的重装值，在中断分发路径中找到 30 号中断、计数递增和中断完成操作。保持 CPU、机型和采样方法不变，只改变目标频率。
+\begin{lstlisting}
+python3 tools/check.py 5 5c
+\end{lstlisting}
+使用计数器增量估算时间。设 $F$ 为 CNTFRQ 读数，$\Delta C$ 为 CNTPCT 增量，$\Delta N$ 为累计 Tick 增量，则
+\begin{equation}
+  \Delta t = \frac{\Delta C}{F},\qquad f_{\mathrm{obs}} = \frac{\Delta N\, F}{\Delta C}.
+\end{equation}
+\subsection{两组采样与结果分析}
+\shot{05}{两种目标频率下的计数器和 Tick 采样}{展示 5 与 5c 各十次累计采样，标明单位和统计窗口。}
+\begin{records}{目标频率}{末次增量 $\Delta C$、$\Delta N$}{实测频率与偏差}
+\blankrow{1000 Hz}
+\blankrow{500 Hz}
+\end{records}
+\guide{每组约半秒，十个读数来自同一累加器。请选择末次累计增量计算，不要将十个读数相加。}
+\par\fillin{记录 F 及每组重装值，给出一组完整代入过程，分析相对重装和仿真开销。}
+
+\clearpage
+\section{任务创建与调度（lab6）}
+\subsection{任务状态与第一次切换}
+请从 \code{PRT_TaskCreate} 开始，追踪任务栈初始化、Resume 和 \code{OsActivate}。在任务返回路径中找到 \code{OsTaskExit} 和移出就绪队列的代码。
+\begin{lstlisting}
+python3 tools/check.py 6 6c
+\end{lstlisting}
+\subsection{优先级交换实验}
+保持创建顺序和循环次数一致，比较两组优先级下的执行次序。统计任务函数中的输出，单独标注主函数打印的启动信息。
+\shot{06}{优先级交换前后的任务执行顺序}{截图中保留每个任务的入口、循环次数、退出和 Idle 标记。}
+\begin{records}{任务 1 / 2 优先级}{首个运行任务与次数}{退出顺序与最终状态}
+\blankrow{30 / 35}
+\blankrow{35 / 30}
+\end{records}
+\subsection{结果分析}
+\guide{区分已创建、已就绪与正在执行。结合高优先级任务退出的时机，解释另一个任务何时获得 CPU。}
+\par\fillin{画出本组任务的状态变化，说明能否据此判断同优先级轮转、延时或退出资源回收。}
+
+\clearpage
+\section{信号量与同步（lab7）}
+\subsection{等待与唤醒}
+任务 2 优先级为 30，执行 P。任务 1 优先级为 35，执行 V。请分别记录进入调用和调用返回的时刻，结合挂入等待链、移出就绪队列、恢复就绪和重新调度解释事件次序。
+\begin{lstlisting}
+python3 tools/check.py 7 7c
+\end{lstlisting}
+\subsection{初始计数对照}
+\shot{07}{两种信号量初值下的 P/V 事件及探测结果}{标出 P、V 的进入与返回，保留独立探测返回码和复用结果。}
+\begin{records}{初始计数}{四个事件的实际次序}{阻塞与抢占的依据}
+\blankrow{0}
+\blankrow{1}
+\end{records}
+\subsection{接口边界与错误码}
+\begin{records}{探测条件}{十六进制返回码}{对应宏及任务状态}
+\blankrow{空信号量，等待 0}
+\blankrow{空信号量，等待 5}
+\blankrow{非法句柄}
+\end{records}
+\guide{有限阻塞请求会被拒绝。结合后续 Post 和零等待 Pend 的结果，说明拒绝请求为何应发生在改变等待队列之前。}
+\par\fillin{解释 P 可能先于 V 返回的条件，以及两种初值下的差异。}
+
+\clearpage
+\section{分页内存管理（lab8）}
+\subsection{地址布局与页表建立}
+从启动汇编调用 \code{mmu_init} 的位置开始，核对页表区域和映射属性。请说明 4 KiB 翻译粒度与 L2 块、L3 页的区别，记录初始化失败时的执行路径。
+\begin{lstlisting}
+python3 tools/check.py 8
+\end{lstlisting}
+\begin{records}{区域}{起始 VA、PA 与长度}{末级及内存属性}
+\blankrow{镜像、栈与页表}
+\blankrow{GIC}
+\blankrow{PL011}
+\end{records}
+\subsection{寄存器与地址转换验证}
+\shot{08}{MMU 控制寄存器与地址转换正反例}{记录 TTBR0、SCTLR、TCR、MAIR 和四次地址转换的 PAR。}
+\guide{先读 PAR 的最低位，再决定是否还原 PA。比较主程序、GICD、串口页和相邻页的结果。负例仅用地址转换指令探测。}
+\par\fillin{列出控制寄存器值，解释 M、C、I 位及相邻页的转换结果。}
+\par\fillin{说明本实验能否证明高半地址映射，比较 lab8 与 lab10 的启动行为。}
+
+\clearpage
+\section{串口中断与 Shell（lab10）}
+\subsection{字符接收与命令派发}
+追踪 PL011 触发 33 号中断、字符入队、信号量通知以及 Shell 任务取字符的过程。先用 02 做短命令对照，再用 03 执行下列命令。
+\begin{lstlisting}
+python3 tools/check.py 10 10c
+bash tools/qemu.sh out/lab10/miniEuler.elf
+\end{lstlisting}
+\subsection{交互与边界测试}
+\shot{10}{Shell 命令、边界处理与满队列恢复}{拼接常规交互和 10c 的错误恢复记录，标注各自的源码包编号。}
+\begin{records}{测试项目}{输入及条件}{实际响应与解释}
+前缀匹配 & 02、03 输入 topxxx & \fillin{分别记录响应}\\
+常规命令 & top、间隔执行 tick & \fillin{任务信息与读数}\\
+编辑与换行 & 退格、CR、LF、CRLF & \fillin{回显与提示符}\\
+单行长度 & 分批发送 271、272 字节 & \fillin{接受或拒绝}\\
+满队列 & 10c 发送 300 字节 & \fillin{丢弃数和恢复结果}\\
+\end{records}
+\subsection{结果分析}
+\guide{10c 暂停消费以制造队列满载，只用于自动对照。请区分单行长度与未消费字符数，并核对 ShellTask 处 SCTLR 的 M 位。}
+\par\fillin{说明 top 展示的范围、两次 tick 可能相同的原因，以及发生丢字节后如何重新同步。}

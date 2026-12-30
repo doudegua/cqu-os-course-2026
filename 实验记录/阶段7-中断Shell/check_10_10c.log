@@ -1,0 +1,4 @@
+Running lab10
+PASS lab10  13 prompts; CR/LF/CRLF, editing, 0/1/271/272, burst
+Running lab10c
+PASS lab10c  300 bytes: 271 queued, 29 dropped; top recovered
